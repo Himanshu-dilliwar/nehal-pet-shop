@@ -1,0 +1,60 @@
+<!---------------Nav----------------------------------------------------------------------------------->   
+<div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container" >
+            <div class="navbar-header">
+                <button class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a href="index.html" class="navbar-brand" style="color:#ff52eb">PETS <i class="fas fa-paw"></i> WORLD </a>
+            </div>
+            <div class="collapse navbar-collapse" id="myNavbar">
+            <ul class="nav navbar-nav navbar-right" id="nav-items">
+                <!-- Nav items will be populated by JavaScript based on login status -->
+            </ul>
+            </div>
+        </div>
+</div>
+
+<script>
+    // Function to update navigation based on login status
+    function updateNavigation() {
+        const navItems = document.getElementById('nav-items');
+        const isLoggedIn = AuthManager.isLoggedIn();
+        
+        if (isLoggedIn) {
+            const user = AuthManager.getUser();
+            navItems.innerHTML = `
+                <li ><a href = "cart.html"><span class = "glyphicon glyphicon-shopping-cart"></span> Cart <span id="cart-count" class="badge">0</span></a></li>
+                <li><a href = "settings.html"><span class= "glyphicon glyphicon-user"></span> Profile</a></li>
+                <li><a href = "javascript:void(0)" onclick="handleLogout()"><span class= "glyphicon glyphicon-log-in"></span> Logout</a></li>
+            `;
+            updateCartCount();
+        } else {
+            navItems.innerHTML = `
+                <li><a href="signup.html"><span class="glyphicon glyphicon-user"></span> Sign Up</a></li>
+                <li><a href="login.html" ><span class="glyphicon glyphicon-log-in"></span> Log in</a></li>
+                <li><a href="about.html"><span class="glyphicon glyphicon-th-list"></span> About Us</a></li>
+                <li><a href="contact.html"><span class="glyphicon glyphicon-phone"></span> Contact Us</a></li>
+            `;
+        }
+    }
+    
+    // Function to handle logout
+    function handleLogout() {
+        AuthManager.logout();
+        window.location.href = 'index.html';
+    }
+    
+    // Function to update cart count
+    function updateCartCount() {
+        const cartCount = document.getElementById('cart-count');
+        if (cartCount) {
+            cartCount.textContent = CartManager.getItemCount();
+        }
+    }
+    
+    // Run on page load
+    document.addEventListener('DOMContentLoaded', updateNavigation);
+</script>

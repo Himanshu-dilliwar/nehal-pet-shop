@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Contact Us | PETSWORLD</title>
+        <link rel = "icon" href ="https://www.petsworld.in/pub/media/favicon/stores/1/pets.png" 
+        type = "image/x-icon"> 
+    <script src="https://kit.fontawesome.com/f4bbad3365.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" >
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <link type="text/css" rel="stylesheet" href="css/style.css">
+   <style>
+    body { 
+ background-image: url(img/u.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+         
+    </style>  
+</head>
+<body style="padding-top: 50px;">
+     <div id="header-container"></div>
+    <br>
+    
+<div class="container">
+    <div class="row">
+        <div class="col-sm-10">
+		  <h1 class="title">LIVE SUPPORT</h1>
+		  <h2>24 hours|7 days a week| 365 days <br>a year Live Technical Support</h2>
+         
+      </div>
+        <div class="col-sm-2">
+         <img align="right" src="img/contact.png"  alt="contact us">
+        </div>
+    </div>
+    
+
+<div class="row">
+    <div class="col-sm-9">
+        <div class="contact-form">
+            <h2>Get In Touch</h2>
+	           <div id="status-message" class="status alert alert-success" style="display: none"></div>
+                <form id="contact-form" class="contact-form row" name="contact-form">
+				    
+                    <div class="form-group col-sm-9">
+				        <input type="text" name="name" class="form-control" required="required" placeholder="Name" id="name">
+				    </div>
+				    
+                    <div class="form-group col-sm-9">
+				        <input type="email" name="email" class="form-control" required="required" placeholder="Email" id="email">
+				    </div>
+				    
+                    <div class="form-group col-sm-9">
+				        <textarea name="message" id="message" required="required" class="form-control" rows="7" placeholder="Your Message Here"></textarea>
+				    </div>
+				            
+                    <div class="form-group col-sm-7">
+				        <input type="submit" name="submit" class="btn btn-primary" value="Submit">
+				    </div>
+				</form>
+        </div>
+    </div>
+	    		
+        <div class="col-sm-3">
+	       <div class="contact-info">
+	           <h2 class="title">Contact Info</h2>
+	               <address>
+				    <p>Pets <i class="fas fa-paw"></i> World Shop,</p>
+				    <p>Thodupuzha,Idukki</p>
+				    <p>Kerala,India</p>
+				    <p>Phone:(+91) 9447511526</p>
+				    <p>Pin:685585</p>
+				    <p>Email:petworldhima@gmail.com</p>
+	               </address>
+	               
+	            <div><h2 class="title">Follow Us On&#58;</h2>
+                   <a href="http://www.facebook.com/petsworld" target="_blank"><img src="./img/logofb.png" alt="fb logo" style="width:30px; height:30px; border:0"></a>
+                   <a href="http://www.twitter.com/petsworld" target="_blank"><img src="./img/logotwitter.png" alt="twitter logo" style="width:30px; height:30px; border:0 padding-left:10px;"></a>
+               </div>
+            </div>
+        </div>
+    </div>
+</div>
+      <div id="footer-container"></div>
+    </body>
+</html>
+
+<script src="js/auth.js"></script>
+<script src="js/products.js"></script>
+<script>
+    // Handle contact form submission (client-side only - no PHP mail)
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+        const statusMessage = document.getElementById('status-message');
+        
+        // Show success message (in a real app, this would send to a backend)
+        statusMessage.textContent = 'Thank you for contacting us! We will get back to you soon.';
+        statusMessage.style.display = 'block';
+        
+        // Reset form
+        document.getElementById('contact-form').reset();
+        
+        // Hide message after 5 seconds
+        setTimeout(function() {
+            statusMessage.style.display = 'none';
+        }, 5000);
+    });
+    
+    // Load header and footer
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load header
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-container').innerHTML = data;
+                setTimeout(updateNavigation, 100);
+            });
+        
+        // Load footer
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            });
+    });
+</script>

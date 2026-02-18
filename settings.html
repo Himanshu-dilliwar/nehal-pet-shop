@@ -1,0 +1,102 @@
+<!doctype HTML>
+<html>
+<head>
+<title>EDIT | PetsWorld</title>
+    <link rel = "icon" href ="https://www.petsworld.in/pub/media/favicon/stores/1/pets.png" 
+        type = "image/x-icon"> 
+    <script src="https://kit.fontawesome.com/f4bbad3365.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" >
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <link type="text/css" rel="stylesheet" href="css/style.css">
+   <style>
+    body { 
+ background-image: url(img/y.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+         
+    </style>  
+</head>
+<body>
+        <div id="header-container"></div>
+        <div class="container-fluid" id="content">
+            <div class="row">
+                <div class="col-lg-4 col-lg-offset-2" id="settings-container">
+                    <h4 style="color:#21edff">Change Password</h4>
+                    <form id="settings-form">
+                        <div class="form-group">
+                            <input type="password" class="form-control" name="old-password" id="old-password" placeholder="Old Password" required = "true">
+                        </div>
+                        <div class="form-group">
+                            <input type="password" class="form-control" name="password" id="new-password" placeholder="New Password" required = "true">
+                        </div>
+                        <div class="form-group">
+                            <input type="password" class="form-control" name="password1" id="confirm-password" placeholder="Re-type New Password" required = "true">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Change</button>
+                        <div id="message" style="margin-top: 15px;"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+       <footer style="margin-top:220px;bottom:0px;position:fixed;">
+    <div class="container" >
+        <center>
+            <br>
+            <p>Copyright &copy; PETS <i class="fas fa-paw"></i>  WORLD |  Contact Us: +91 90000 00000</p>	
+        </center>
+    </div>
+</footer>
+    </body>
+</html>
+
+<script src="js/auth.js"></script>
+<script src="js/products.js"></script>
+<script>
+    // Handle settings form submission
+    document.getElementById('settings-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const oldPassword = document.getElementById('old-password').value;
+        const newPassword = document.getElementById('new-password').value;
+        const confirmPassword = document.getElementById('confirm-password').value;
+        const messageDiv = document.getElementById('message');
+        
+        if (newPassword !== confirmPassword) {
+            messageDiv.innerHTML = "<span class='red'>The two passwords don't match</span>";
+            return;
+        }
+        
+        const result = AuthManager.changePassword(oldPassword, newPassword);
+        
+        if (result.success) {
+            messageDiv.innerHTML = "<span style='color:green'>Password Updated</span>";
+            document.getElementById('settings-form').reset();
+        } else {
+            messageDiv.innerHTML = "<span class='red'>" + result.message + "</span>";
+        }
+    });
+    
+    // Load header
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check if user is logged in
+        if (!AuthManager.isLoggedIn()) {
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        // Load header
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-container').innerHTML = data;
+                setTimeout(updateNavigation, 100);
+            });
+    });
+</script>

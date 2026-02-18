@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!doctype HTML>
+<html>
+<head>
+<title>My Cart | PetsWorld</title>
+    <link rel = "icon" href ="https://www.petsworld.in/pub/media/favicon/stores/1/pets.png" 
+        type = "image/x-icon"> 
+    <script src="https://kit.fontawesome.com/f4bbad3365.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" >
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+     <link type="text/css" rel="stylesheet" href="css/style.css">
+   <style>
+    body { 
+ background-image: url(img/r.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+         
+    </style>  
+</head>
+<body style="padding-top: 50px;">
+    <div class="container-fluid" id="content">
+        <div id="header-container"></div>
+        <br><br>
+            <div class="row ">
+                <div class="col-md-6 col-md-offset-3">
+                    <table class="table  table-striped  bg-info">
+    
+                        <!--show table only if there are items added in the cart-->
+                        <thead id="cart-thead">
+                            <!-- Cart items will be rendered here -->
+                        </thead>
+                        <tbody id="cart-tbody">
+                            <!-- Cart items will be rendered here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    <footer style="margin-top:220px;bottom:0px;position:fixed;">
+    <div class="container" >
+        <center>
+            <br>
+            <p>Copyright &copy; PETS <i class="fas fa-paw"></i>  WORLD |  Contact Us: +91 90000 00000</p>	
+        </center>
+    </div>
+</footer>
+    </body>
+</html>
+
+<script src="js/auth.js"></script>
+<script src="js/products.js"></script>
+<script>
+    // Function to render cart items
+    function renderCart() {
+        const cart = CartManager.getCart();
+        const thead = document.getElementById('cart-thead');
+        const tbody = document.getElementById('cart-tbody');
+        
+        if (cart.length === 0) {
+            thead.innerHTML = '';
+            tbody.innerHTML = '<h1 style="color:#21edff;">Add items to the cart first!</h1>';
+            return;
+        }
+        
+        // Calculate total
+        let sum = 0;
+        let idString = '';
+        
+        // Render table header
+        thead.innerHTML = `
+            <tr>
+                <th>Item Number</th>
+                <th>Item Name</th>
+                <th>Price</th>
+                <th></th>
+            </tr>
+        `;
+        
+        // Render cart items
+        let cartHtml = '';
+        cart.forEach((item, index) => {
+            sum += item.price;
+            idString += item.id + ', ';
+            cartHtml += `
+                <tr>
+                    <td>#${item.id}</td>
+                    <td>${item.name}</td>
+                    <td>Rs ${item.price}</td>
+                    <td><a href="javascript:void(0)" onclick="removeFromCart(${item.id})" class="remove_item_link">Remove</a></td>
+                </tr>
+            `;
+        });
+        
+        idString = idString.replace(/, $/, '');
+        
+        cartHtml += `
+            <tr><td></td><td>Total</td><td>Rs ${sum}</td></tr>
+            <tr><tr><tr><td></td><td><center><a href="success.html?itemsid=${idString}" class="btn btn-primary">Confirm Order</a></center></td></tr>
+        `;
+        
+        tbody.innerHTML = cartHtml;
+    }
+    
+    // Function to remove item from cart
+    function removeFromCart(productId) {
+        CartManager.removeItem(productId);
+        renderCart();
+        updateNavigation();
+    }
+    
+    // Load header and render cart
+    document.addEventListener('DOMContentLoaded', function() {
+        // Check if user is logged in
+        if (!AuthManager.isLoggedIn()) {
+            window.location.href = 'index.html';
+            return;
+        }
+        
+        // Load header
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-container').innerHTML = data;
+                setTimeout(function() {
+                    updateNavigation();
+                    renderCart();
+                }, 100);
+            });
+    });
+</script>
